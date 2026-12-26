@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+:root { color-scheme: dark; }
+body { @apply bg-[#02040a] font-sans text-slate-200 antialiased; }
+
+@layer components {
+  .panel { @apply rounded-xl border border-white/10 bg-[#080e1a]/75 shadow-2xl shadow-black/40 backdrop-blur-md; }
+  .btn { @apply cursor-pointer rounded-md border border-white/12 bg-white/5 px-2.5 py-1 text-[11px] text-slate-200 transition hover:bg-white/12 focus-visible:outline-2 focus-visible:outline-sky-400; }
+  .btn[aria-pressed="true"] { @apply border-sky-300/70 bg-sky-400/20 text-white; }
+  .label { @apply mb-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500; }
+}
