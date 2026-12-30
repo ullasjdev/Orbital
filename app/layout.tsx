@@ -3,6 +3,7 @@ import "@fontsource/ibm-plex-mono/400.css";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
+import { Analytics } from "@vercel/analytics/next";
 
 export const metadata: Metadata = {
   title: "ORBITAL — Real-time Earth satellite explorer",
@@ -13,7 +14,10 @@ export const viewport: Viewport = { themeColor: "#02040a" };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }
